@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Dental Sonríe | Madrid</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--teal:#1a7a6d;--teal-dark:#145f55;--teal-light:#e6f5f2;--cream:#faf8f5;--warm:#f5efe8;--gold:#c9a96e;--text:#2d2d2d;--text-light:#6b6b6b;--white:#fff;--r:12px}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);background:var(--cream);line-height:1.6}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400}
+a{text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);background:var(--teal-light);padding:.4rem 1rem;border-radius:50px;margin-bottom:1rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--teal);color:#fff;padding:1rem 2rem;border-radius:50px;font-weight:600;font-size:1rem;border:none;cursor:pointer;transition:all .3s;box-shadow:0 4px 16px rgba(26,122,109,.3)}
+.btn:hover{background:var(--teal-dark);transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--teal);border:2px solid var(--teal);box-shadow:none}
+.btn-o:hover{background:var(--teal);color:#fff}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.05)}
+.nav-i{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--teal);cursor:pointer}.logo span{color:var(--gold)}
+.nl{display:flex;gap:.3rem;list-style:none}
+.nl a{padding:.5rem 1rem;border-radius:8px;font-size:.88rem;font-weight:500;color:var(--text-light);transition:all .2s;cursor:pointer}
+.nl a:hover,.nl a.active{color:var(--teal);background:var(--teal-light)}
+.nc{background:var(--teal);color:#fff;padding:.6rem 1.4rem;border-radius:50px;font-weight:600;font-size:.85rem;cursor:pointer;transition:background .2s}
+.nc:hover{background:var(--teal-dark)}
+.mt{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer}
+
+.page{display:none;padding-top:70px}.page.active{display:block}
+
+/* CARDS */
+.card{background:var(--white);border-radius:var(--r);padding:2rem;box-shadow:0 2px 12px rgba(0,0,0,.04);transition:all .3s;border:1px solid transparent}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(0,0,0,.07);border-color:var(--teal-light)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.sec{padding:5rem 0}
+.sec-w{background:var(--white)}
+.sec-t{background:var(--teal);color:#fff}
+.center{text-align:center}
+.mb1{margin-bottom:1rem}.mb2{margin-bottom:2rem}.mb3{margin-bottom:3rem}
+.emoji{font-size:2rem;margin-bottom:1rem}
+.tl{color:var(--text-light)}
+.price{font-weight:700;color:var(--teal);margin-top:.8rem;display:inline-block}
+
+/* FORM */
+.form-r{margin-bottom:1.2rem}
+.form-r label{display:block;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-light);margin-bottom:.4rem}
+.form-r input,.form-r select,.form-r textarea{width:100%;padding:.8rem 1rem;border:2px solid #e8e8e8;border-radius:10px;font-family:inherit;font-size:.95rem;background:var(--cream);color:var(--text)}
+.form-r input:focus,.form-r select:focus,.form-r textarea:focus{outline:none;border-color:var(--teal)}
+.form-r textarea{min-height:100px;resize:vertical}
+
+/* TEAM */
+.t-avatar{width:90px;height:90px;background:linear-gradient(135deg,var(--teal),var(--gold));border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.3rem}
+
+/* FOOTER */
+footer{background:#1a1a1a;color:rgba(255,255,255,.5);padding:3rem 2rem 1.5rem}
+.f-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
+.f-inner h4{color:rgba(255,255,255,.8);font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem}
+.f-inner ul{list-style:none}.f-inner li{margin-bottom:.5rem}
+.f-inner a{color:rgba(255,255,255,.4);font-size:.88rem;transition:color .2s}.f-inner a:hover{color:#fff}
+.f-bottom{max-width:1200px;margin:1.5rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);text-align:center;font-size:.78rem}
+
+@media(max-width:900px){.grid2,.f-inner{grid-template-columns:1fr}.nl{display:none}.mt{display:block}.grid3{grid-template-columns:1fr}h1{font-size:2.2rem!important}}
+@media(max-width:600px){.sec{padding:3rem 0}h1{font-size:1.9rem!important}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-i">
+<div class="logo" onclick="go('home')">Sonríe<span>.</span></div>
+<ul class="nl">
+<li><a onclick="go('home')" data-p="home" class="active">Inicio</a></li>
+<li><a onclick="go('srv')" data-p="srv">Tratamientos</a></li>
+<li><a onclick="go('about')" data-p="about">Sobre nosotros</a></li>
+<li><a onclick="go('contact')" data-p="contact">Contacto</a></li>
+</ul>
+<div class="nc" onclick="go('contact')">Pedir cita →</div>
+<button class="mt">☰</button>
+</div>
+</nav>
+
+<!-- ======= INICIO ======= -->
+<div class="page active" id="page-home">
+<section class="sec" style="background:linear-gradient(165deg,var(--white),var(--teal-light) 50%,var(--warm))">
+<div class="container grid2">
+<div>
+<span class="tag">Clínica dental en Madrid</span>
+<h1 style="font-size:3.2rem;line-height:1.15;margin-bottom:1rem">Tu sonrisa merece la <em style="font-style:normal;color:var(--teal)">mejor atención</em></h1>
+<p class="tl mb2" style="font-size:1.1rem;max-width:480px">Más de 15 años cuidando sonrisas. Tecnología de última generación, equipo humano excepcional. Primera consulta gratuita.</p>
+<div style="display:flex;gap:1rem;flex-wrap:wrap">
+<button class="btn" onclick="go('contact')">📅 Reservar cita</button>
+<button class="btn btn-o" onclick="go('srv')">Ver tratamientos</button>
+</div>
+</div>
+<div class="grid4">
+<div class="card center"><div style="font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--teal)">15+</div><div class="tl" style="font-size:.85rem">Años experiencia</div></div>
+<div class="card center"><div style="font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--teal)">8.500</div><div class="tl" style="font-size:.85rem">Pacientes</div></div>
+<div class="card center"><div style="font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--teal)">4.9★</div><div class="tl" style="font-size:.85rem">En Google</div></div>
+<div class="card center"><div style="font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--teal)">97%</div><div class="tl" style="font-size:.85rem">Satisfacción</div></div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-w">
+<div class="container">
+<h2 class="center mb3" style="font-size:2.2rem">Tratamientos destacados</h2>
+<div class="grid3">
+<div class="card"><div class="emoji">✨</div><h3>Blanqueamiento</h3><p class="tl" style="font-size:.9rem">Tratamiento LED profesional con resultados visibles desde la primera sesión.</p><span class="price">Desde 199€</span></div>
+<div class="card"><div class="emoji">🔧</div><h3>Ortodoncia invisible</h3><p class="tl" style="font-size:.9rem">Alinea tus dientes sin que nadie lo note. Invisalign y escáner digital 3D.</p><span class="price">Desde 1.890€</span></div>
+<div class="card"><div class="emoji">🦷</div><h3>Implantes dentales</h3><p class="tl" style="font-size:.9rem">Titanio de grado médico. Cirugía guiada por ordenador. Garantía de por vida.</p><span class="price">Desde 890€</span></div>
+</div>
+<div class="center" style="margin-top:2rem"><button class="btn btn-o" onclick="go('srv')">Ver todos los tratamientos →</button></div>
+</div>
+</section>
+
+<section class="sec sec-t center">
+<div class="container">
+<h2 style="font-size:2.2rem" class="mb1">¿Listo para tu nueva sonrisa?</h2>
+<p style="color:rgba(255,255,255,.7);margin-bottom:2rem">Primera consulta gratuita · Diagnóstico con TAC 3D · Presupuesto sin compromiso</p>
+<button class="btn" onclick="go('contact')" style="background:#fff;color:var(--teal);box-shadow:0 4px 16px rgba(0,0,0,.15)">📞 Reservar cita gratuita</button>
+</div>
+</section>
+</div>
+
+<!-- ======= TRATAMIENTOS ======= -->
+<div class="page" id="page-srv">
+<section class="sec" style="background:var(--teal-light)">
+<div class="container center">
+<span class="tag">Tratamientos</span>
+<h1 style="font-size:2.8rem">Todos nuestros tratamientos</h1>
+<p class="tl" style="max-width:550px;margin:0 auto;font-size:1.05rem">Tecnología de última generación y un equipo de 6 especialistas para cubrir todas las áreas de la odontología</p>
+</div>
+</section>
+<section class="sec">
+<div class="container">
+<div class="grid3">
+<div class="card"><div class="emoji">✨</div><h3>Blanqueamiento dental</h3><p class="tl" style="font-size:.9rem">Tratamiento LED profesional. Eliminamos manchas y devolvemos la blancura natural. Resultados desde la 1ª sesión.</p><span class="price">Desde 199€</span></div>
+<div class="card"><div class="emoji">🔧</div><h3>Ortodoncia invisible</h3><p class="tl" style="font-size:.9rem">Invisalign y férulas personalizadas con escáner digital 3D. Alineación dental sin brackets visibles.</p><span class="price">Desde 1.890€</span></div>
+<div class="card"><div class="emoji">🦷</div><h3>Implantes dentales</h3><p class="tl" style="font-size:.9rem">Titanio grado médico, cirugía guiada por ordenador. Garantía de por vida en el implante.</p><span class="price">Desde 890€</span></div>
+<div class="card"><div class="emoji">🛡️</div><h3>Limpieza profesional</h3><p class="tl" style="font-size:.9rem">Limpieza profunda con ultrasonidos + pulido + revisión completa + radiografía + plan de prevención.</p><span class="price">Desde 60€</span></div>
+<div class="card"><div class="emoji">👶</div><h3>Odontopediatría</h3><p class="tl" style="font-size:.9rem">Especialistas en los más pequeños. Entorno lúdico para que pierdan el miedo al dentista.</p><span class="price">Consultar</span></div>
+<div class="card"><div class="emoji">💎</div><h3>Carillas dentales</h3><p class="tl" style="font-size:.9rem">Porcelana ultrafina. Diseño digital del resultado final antes del tratamiento.</p><span class="price">Desde 390€/ud</span></div>
+<div class="card"><div class="emoji">🔬</div><h3>Endodoncia</h3><p class="tl" style="font-size:.9rem">Tratamiento de conductos con microscopio operatorio para máxima precisión y mínimas molestias.</p><span class="price">Desde 180€</span></div>
+<div class="card"><div class="emoji">😷</div><h3>Periodoncia</h3><p class="tl" style="font-size:.9rem">Tratamiento de encías: gingivitis, periodontitis. Raspado y alisado radicular. Mantenimiento periodontal.</p><span class="price">Desde 120€</span></div>
+<div class="card"><div class="emoji">🆘</div><h3>Urgencias dentales</h3><p class="tl" style="font-size:.9rem">Atendemos urgencias el mismo día: fracturas, dolor agudo, infecciones, traumatismos.</p><span class="price">Consultar</span></div>
+</div>
+</div>
+</section>
+<section class="sec sec-w center">
+<div class="container">
+<h2 class="mb1" style="font-size:2rem">Trabajamos con tu aseguradora</h2>
+<p class="tl mb2">Consulta coberturas para tu póliza. También financiación hasta 36 meses sin intereses.</p>
+<div style="display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap">
+<div style="background:var(--cream);padding:1rem 2rem;border-radius:10px;font-weight:700;color:var(--text-light);font-size:.9rem">Sanitas</div>
+<div style="background:var(--cream);padding:1rem 2rem;border-radius:10px;font-weight:700;color:var(--text-light);font-size:.9rem">Adeslas</div>
+<div style="background:var(--cream);padding:1rem 2rem;border-radius:10px;font-weight:700;color:var(--text-light);font-size:.9rem">Mapfre</div>
+<div style="background:var(--cream);padding:1rem 2rem;border-radius:10px;font-weight:700;color:var(--text-light);font-size:.9rem">DKV</div>
+<div style="background:var(--cream);padding:1rem 2rem;border-radius:10px;font-weight:700;color:var(--text-light);font-size:.9rem">Asisa</div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- ======= SOBRE NOSOTROS ======= -->
+<div class="page" id="page-about">
+<section class="sec" style="background:var(--warm)">
+<div class="container grid2">
+<div>
+<span class="tag">Sobre nosotros</span>
+<h1 style="font-size:2.8rem;margin-bottom:1rem">Tu clínica dental en el corazón de Madrid</h1>
+<p class="tl mb1" style="font-size:1.05rem">Fundada en 2009, Clínica Dental Sonríe nació con la misión de ofrecer odontología de calidad en un ambiente cercano y acogedor.</p>
+<p class="tl" style="font-size:1.05rem">Contamos con 200m² de instalaciones equipadas con la última tecnología: escáner intraoral 3D, TAC dental, láser de diodo y microscopio operatorio.</p>
+</div>
+<div class="grid4">
+<div class="card center"><div style="font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--teal)">15+</div><div class="tl" style="font-size:.82rem">Años experiencia</div></div>
+<div class="card center"><div style="font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--teal)">8.500</div><div class="tl" style="font-size:.82rem">Pacientes</div></div>
+<div class="card center"><div style="font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--teal)">6</div><div class="tl" style="font-size:.82rem">Especialistas</div></div>
+<div class="card center"><div style="font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--teal)">3</div><div class="tl" style="font-size:.82rem">Gabinetes</div></div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-w">
+<div class="container">
+<h2 class="center mb3" style="font-size:2.2rem">Nuestro equipo</h2>
+<div class="grid3">
+<div class="card center">
+<div class="t-avatar">AM</div>
+<h3 style="font-size:1.1rem">Dra. Ana Martínez</h3>
+<div style="color:var(--teal);font-size:.85rem;font-weight:600;margin-bottom:.3rem">Directora médica · Implantología</div>
+<p class="tl" style="font-size:.88rem">Col. 28-005421 · Máster en Implantología Oral (UCM). 18 años de experiencia clínica.</p>
+</div>
+<div class="card center">
+<div class="t-avatar">PG</div>
+<h3 style="font-size:1.1rem">Dr. Pablo García</h3>
+<div style="color:var(--teal);font-size:.85rem;font-weight:600;margin-bottom:.3rem">Ortodoncia</div>
+<p class="tl" style="font-size:.88rem">Col. 28-007832 · Certificado Invisalign Diamond Provider. Especialista en ortodoncia digital.</p>
+</div>
+<div class="card center">
+<div class="t-avatar">LS</div>
+<h3 style="font-size:1.1rem">Dra. Laura Sánchez</h3>
+<div style="color:var(--teal);font-size:.85rem;font-weight:600;margin-bottom:.3rem">Odontopediatría y Estética</div>
+<p class="tl" style="font-size:.88rem">Col. 28-009145 · Máster en Odontología Estética. Especialista en carillas y blanqueamiento.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="container">
+<h2 class="center mb3" style="font-size:2rem">Nuestra tecnología</h2>
+<div class="grid4">
+<div class="card center"><div style="font-size:2rem;margin-bottom:.5rem">🔬</div><h3 style="font-size:.95rem">Microscopio operatorio</h3><p class="tl" style="font-size:.82rem">Máxima precisión en endodoncia</p></div>
+<div class="card center"><div style="font-size:2rem;margin-bottom:.5rem">📡</div><h3 style="font-size:.95rem">TAC dental 3D</h3><p class="tl" style="font-size:.82rem">Diagnóstico tridimensional</p></div>
+<div class="card center"><div style="font-size:2rem;margin-bottom:.5rem">🖥️</div><h3 style="font-size:.95rem">Escáner intraoral</h3><p class="tl" style="font-size:.82rem">Moldes digitales sin pasta</p></div>
+<div class="card center"><div style="font-size:2rem;margin-bottom:.5rem">💡</div><h3 style="font-size:.95rem">Láser de diodo</h3><p class="tl" style="font-size:.82rem">Cirugía mínimamente invasiva</p></div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- ======= CONTACTO ======= -->
+<div class="page" id="page-contact">
+<section class="sec sec-t center">
+<div class="container">
+<h1 style="font-size:2.8rem;margin-bottom:.5rem">Reserva tu cita</h1>
+<p style="color:rgba(255,255,255,.75);font-size:1.1rem">Primera consulta gratuita con diagnóstico completo</p>
+</div>
+</section>
+<section class="sec">
+<div class="container grid2" style="gap:3rem;align-items:start">
+<div class="card" style="padding:2.5rem">
+<h3 style="font-size:1.4rem;margin-bottom:1.5rem">Solicita tu cita online</h3>
+<div class="form-r"><label>Nombre completo</label><input type="text" placeholder="Tu nombre"></div>
+<div class="form-r"><label>Teléfono</label><input type="tel" placeholder="612 345 678"></div>
+<div class="form-r"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+<div class="form-r"><label>Tratamiento</label><select><option>Revisión general</option><option>Blanqueamiento</option><option>Ortodoncia</option><option>Implantes</option><option>Limpieza</option><option>Otro</option></select></div>
+<div class="form-r"><label>Fecha preferida</label><input type="date"></div>
+<div class="form-r"><label>Mensaje (opcional)</label><textarea placeholder="Cuéntanos tu caso..."></textarea></div>
+<button class="btn" style="width:100%;justify-content:center">Solicitar cita gratuita</button>
+</div>
+<div>
+<div class="card mb2" style="padding:1.8rem"><div style="font-size:1.5rem;margin-bottom:.5rem">📞</div><h3 style="font-size:1.1rem">Teléfono</h3><p style="font-size:1.2rem;font-weight:700;color:var(--teal);margin-top:.3rem">912 345 678</p><p class="tl" style="font-size:.88rem">Lunes a viernes: 9:00-21:00<br>Sábados: 9:00-14:00</p></div>
+<div class="card mb2" style="padding:1.8rem"><div style="font-size:1.5rem;margin-bottom:.5rem">💬</div><h3 style="font-size:1.1rem">WhatsApp</h3><p style="font-size:1.2rem;font-weight:700;color:var(--teal);margin-top:.3rem">654 321 098</p><p class="tl" style="font-size:.88rem">Respuesta en menos de 2 horas</p></div>
+<div class="card mb2" style="padding:1.8rem"><div style="font-size:1.5rem;margin-bottom:.5rem">📍</div><h3 style="font-size:1.1rem">Dirección</h3><p style="font-weight:600;margin-top:.3rem">C/ Gran Vía 42, 2ºA</p><p class="tl" style="font-size:.88rem">28013 Madrid · Metro Gran Vía (L1, L5)</p></div>
+<div style="background:var(--teal-light);border-radius:var(--r);height:180px;display:flex;align-items:center;justify-content:center;color:var(--teal);font-weight:600;font-size:.9rem">📍 Aquí iría el mapa de Google Maps integrado</div>
+</div>
+</div>
+</section>
+</div>
+
+<footer>
+<div class="f-inner">
+<div><div class="logo" onclick="go('home')">Sonríe<span>.</span></div><p style="margin-top:.8rem;font-size:.88rem;line-height:1.6">Tu clínica dental de confianza en Madrid. Más de 15 años cuidando sonrisas.</p></div>
+<div><h4>Tratamientos</h4><ul><li><a href="#">Blanqueamiento</a></li><li><a href="#">Ortodoncia</a></li><li><a href="#">Implantes</a></li><li><a href="#">Carillas</a></li></ul></div>
+<div><h4>Clínica</h4><ul><li><a href="#">Equipo</a></li><li><a href="#">Tecnología</a></li><li><a href="#">Blog</a></li></ul></div>
+<div><h4>Contacto</h4><ul><li><a href="#">912 345 678</a></li><li><a href="#">info@clinicasonrie.es</a></li><li><a href="#">Instagram</a></li></ul></div>
+</div>
+<div class="f-bottom">© 2026 Clínica Dental Sonríe S.L. · Aviso legal · Privacidad · Cookies</div>
+</footer>
+
+<script>
+function go(p){
+document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+document.getElementById('page-'+p).classList.add('active');
+document.querySelectorAll('.nl a').forEach(a=>{a.classList.toggle('active',a.dataset.p===p)});
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría Web Gratuita - WebDental Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --teal: #167a6f;
+            --teal-light: #1a9e8f;
+            --teal-bg: #e8f5f3;
+            --gold: #c4a265;
+            --gold-light: #d4b87a;
+            --gold-bg: #fdf6eb;
+            --red: #dc3545;
+            --red-bg: #fdebed;
+            --orange: #e67e22;
+            --orange-bg: #fef3e6;
+            --green: #28a745;
+            --green-bg: #e6f7eb;
+            --dark: #1a1a2e;
+            --gray-800: #2d2d3f;
+            --gray-600: #6c757d;
+            --gray-400: #adb5bd;
+            --gray-200: #e9ecef;
+            --gray-100: #f8f9fa;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-100);
+            color: var(--dark);
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 16px 60px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--teal) 0%, #0f5c54 100%);
+            padding: 32px 20px 36px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(196,162,101,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-brand {
+            font-family: 'DM Serif Display', serif;
+            font-size: 18px;
+            color: var(--gold);
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .header-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .header-subtitle {
+            font-size: 14px;
+            opacity: 0.85;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Clinic Input Section */
+        .clinic-inputs {
+            background: var(--white);
+            margin: -20px 16px 24px;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-600);
+            margin-bottom: 6px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 48px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        .input-field::placeholder {
+            color: var(--gray-400);
+            font-weight: 400;
+        }
+
+        /* Section */
+        .section {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--teal);
+            color: var(--white);
+            border-radius: 50%;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            color: var(--dark);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .section-desc {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* Gauge */
+        .gauge-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0 24px;
+        }
+
+        .gauge-container {
+            position: relative;
+            width: 200px;
+            height: 110px;
+            overflow: hidden;
+        }
+
+        .gauge-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 20px solid var(--gray-200);
+            border-bottom-color: transparent;
+            border-right-color: transparent;
+            transform: rotate(-45deg);
+        }
+
+        .gauge-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 20px solid transparent;
+            border-bottom-color: transparent;
+            border-right-color: transparent;
+            transform: rotate(-45deg);
+            transition: all 0.6s ease;
+        }
+
+        .gauge-score {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        .gauge-score-value {
+            font-family: 'DM Serif Display', serif;
+            font-size: 44px;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+
+        .gauge-score-label {
+            font-size: 12px;
+            color: var(--gray-600);
+            margin-top: 2px;
+        }
+
+        .gauge-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .gauge-input-label {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        .gauge-input {
+            width: 70px;
+            padding: 10px 12px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--dark);
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 44px;
+        }
+
+        .gauge-input:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        /* Comparison Bar */
+        .comparison {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .comparison-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .comparison-label {
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 120px;
+            color: var(--gray-600);
+        }
+
+        .comparison-bar-bg {
+            flex: 1;
+            height: 32px;
+            background: var(--gray-200);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .comparison-bar-fill {
+            height: 100%;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--white);
+            transition: width 0.6s ease, background 0.3s;
+            min-width: 50px;
+        }
+
+        .comparison-bar-fill.bad {
+            background: var(--red);
+        }
+
+        .comparison-bar-fill.good {
+            background: var(--green);
+        }
+
+        /* Speed Timeline */
+        .speed-timeline {
+            position: relative;
+            margin: 24px 0;
+        }
+
+        .speed-track {
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 3px;
+            position: relative;
+            margin: 40px 0 20px;
+        }
+
+        .speed-zone {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .speed-zone-good {
+            left: 0;
+            width: 30%;
+            background: var(--green);
+        }
+
+        .speed-zone-ok {
+            left: 30%;
+            width: 20%;
+            background: var(--orange);
+        }
+
+        .speed-zone-bad {
+            left: 50%;
+            width: 50%;
+            background: var(--red);
+        }
+
+        .speed-marker {
+            position: absolute;
+            top: -32px;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        .speed-marker-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            margin: 0 auto 4px;
+            border: 3px solid var(--white);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            top: 20px;
+        }
+
+        .speed-marker-label {
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: var(--white);
+        }
+
+        .speed-inputs {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .speed-input-card {
+            flex: 1;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+
+        .speed-input-card.bad {
+            background: var(--red-bg);
+            border: 2px solid var(--red);
+        }
+
+        .speed-input-card.good {
+            background: var(--green-bg);
+            border: 2px solid var(--green);
+        }
+
+        .speed-input-card .label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .speed-input-card.bad .label {
+            color: var(--red);
+        }
+
+        .speed-input-card.good .label {
+            color: var(--green);
+        }
+
+        .speed-input-field {
+            width: 80px;
+            padding: 8px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--dark);
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 44px;
+        }
+
+        .speed-input-field:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        .speed-stat {
+            margin-top: 16px;
+            padding: 14px 16px;
+            background: var(--orange-bg);
+            border-left: 4px solid var(--orange);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-size: 13px;
+            color: var(--gray-800);
+        }
+
+        .speed-stat strong {
+            color: var(--orange);
+        }
+
+        /* Google Search Section */
+        .search-demo {
+            background: var(--gray-100);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: 24px;
+            padding: 4px 4px 4px 16px;
+            gap: 8px;
+        }
+
+        .search-icon {
+            color: var(--gray-400);
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            color: var(--dark);
+            padding: 10px 0;
+            background: transparent;
+            min-height: 44px;
+        }
+
+        .search-input:focus {
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--gray-400);
+        }
+
+        /* Checklist */
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            background: var(--gray-100);
+            cursor: pointer;
+            transition: all 0.2s;
+            -webkit-user-select: none;
+            user-select: none;
+            min-height: 56px;
+        }
+
+        .check-item:active {
+            transform: scale(0.98);
+        }
+
+        .check-item.unchecked {
+            background: var(--red-bg);
+            border: 1px solid rgba(220, 53, 69, 0.2);
+        }
+
+        .check-item.checked {
+            background: var(--green-bg);
+            border: 1px solid rgba(40, 167, 69, 0.2);
+        }
+
+        .check-box {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 1px;
+            transition: all 0.2s;
+        }
+
+        .check-item.unchecked .check-box {
+            background: var(--white);
+            border: 2px solid var(--red);
+            color: var(--red);
+        }
+
+        .check-item.checked .check-box {
+            background: var(--green);
+            border: 2px solid var(--green);
+            color: var(--white);
+        }
+
+        .check-content {
+            flex: 1;
+        }
+
+        .check-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 2px;
+        }
+
+        .check-explain {
+            font-size: 12px;
+            line-height: 1.5;
+            transition: all 0.2s;
+        }
+
+        .check-item.unchecked .check-explain {
+            color: var(--red);
+        }
+
+        .check-item.checked .check-explain {
+            color: var(--green);
+            opacity: 0.8;
+        }
+
+        /* Schema Status */
+        .schema-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .schema-status.not-found {
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        .schema-status.found {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .schema-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .schema-status.not-found .schema-status-dot {
+            background: var(--red);
+        }
+
+        .schema-status.found .schema-status-dot {
+            background: var(--green);
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .feature-card {
+            padding: 18px 16px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            -webkit-user-select: none;
+            user-select: none;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .feature-card:active {
+            transform: scale(0.96);
+        }
+
+        .feature-card.unchecked {
+            background: var(--red-bg);
+            border: 2px solid rgba(220, 53, 69, 0.25);
+        }
+
+        .feature-card.checked {
+            background: var(--green-bg);
+            border: 2px solid rgba(40, 167, 69, 0.25);
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .feature-card.unchecked .feature-icon {
+            color: var(--red);
+        }
+
+        .feature-card.checked .feature-icon {
+            color: var(--green);
+        }
+
+        .feature-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        /* Summary */
+        .summary-box {
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: background 0.3s, border-color 0.3s;
+            border: 2px solid;
+        }
+
+        .summary-box.score-bad {
+            background: var(--red-bg);
+            border-color: var(--red);
+        }
+
+        .summary-box.score-mid {
+            background: var(--orange-bg);
+            border-color: var(--orange);
+        }
+
+        .summary-box.score-good {
+            background: var(--green-bg);
+            border-color: var(--green);
+        }
+
+        .summary-score {
+            font-family: 'DM Serif Display', serif;
+            font-size: 48px;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .summary-box.score-bad .summary-score {
+            color: var(--red);
+        }
+
+        .summary-box.score-mid .summary-score {
+            color: var(--orange);
+        }
+
+        .summary-box.score-good .summary-score {
+            color: var(--green);
+        }
+
+        .summary-total {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: 12px;
+        }
+
+        .summary-verdict {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .summary-box.score-bad .summary-verdict {
+            color: var(--red);
+        }
+
+        .summary-box.score-mid .summary-verdict {
+            color: var(--orange);
+        }
+
+        .summary-box.score-good .summary-verdict {
+            color: var(--green);
+        }
+
+        .summary-text {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* Score breakdown */
+        .score-breakdown {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .score-breakdown-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .score-bar-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .score-bar-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-600);
+            min-width: 100px;
+        }
+
+        .score-bar-track {
+            flex: 1;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .score-bar-progress {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.4s ease, background 0.3s;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--teal) 0%, #0f5c54 100%);
+            border-radius: var(--radius);
+            padding: 36px 24px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(196,162,101,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 24px;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .cta-subtitle {
+            font-size: 14px;
+            opacity: 0.85;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .cta-clinic-name {
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 30px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+            min-height: 54px;
+            position: relative;
+        }
+
+        .whatsapp-btn:active {
+            transform: scale(0.97);
+        }
+
+        .whatsapp-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 24px 16px;
+            font-size: 12px;
+            color: var(--gray-400);
+        }
+
+        .footer a {
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* SVG gauge */
+        .svg-gauge {
+            width: 220px;
+            height: 130px;
+        }
+
+        @media (max-width: 400px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .speed-inputs {
+                flex-direction: column;
+            }
+            .header-title {
+                font-size: 24px;
+            }
+            .section {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-brand">WebDental Pro</div>
+        <h1 class="header-title">Auditoría Web Gratuita</h1>
+        <p class="header-subtitle">Análisis completo del rendimiento digital de tu clínica dental</p>
+    </div>
+
+    <div class="container">
+
+        <!-- Clinic Inputs -->
+        <div class="clinic-inputs">
+            <div class="input-group">
+                <label class="input-label" for="clinicName">Nombre de la clínica</label>
+                <input type="text" id="clinicName" class="input-field" placeholder="Nombre de la clínica" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label class="input-label" for="clinicUrl">Web actual</label>
+                <input type="url" id="clinicUrl" class="input-field" placeholder="https://www.ejemplo.com" autocomplete="off">
+            </div>
+        </div>
+
+        <!-- Section 1: Lighthouse -->
+        <div class="section">
+            <div class="section-number">1</div>
+            <h2 class="section-title">Test de Rendimiento (Google Lighthouse)</h2>
+            <p class="section-desc">Google Lighthouse es la herramienta oficial de Google para medir la calidad de las páginas web. Analiza rendimiento, accesibilidad, SEO y buenas prácticas.</p>
+
+            <div class="gauge-wrapper">
+                <svg class="svg-gauge" viewBox="0 0 220 130">
+                    <!-- Background arc -->
+                    <path d="M 30 120 A 80 80 0 0 1 190 120" fill="none" stroke="#e9ecef" stroke-width="18" stroke-linecap="round"/>
+                    <!-- Colored arc -->
+                    <path id="gaugeArc" d="M 30 120 A 80 80 0 0 1 190 120" fill="none" stroke="#dc3545" stroke-width="18" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="155.7"/>
+                    <!-- Score text -->
+                    <text id="gaugeText" x="110" y="105" text-anchor="middle" font-family="DM Serif Display, serif" font-size="46" fill="#dc3545">38</text>
+                    <text x="110" y="122" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6c757d">de 100</text>
+                </svg>
+
+                <div class="gauge-input-wrapper">
+                    <span class="gauge-input-label">Puntuación real:</span>
+                    <input type="number" id="lighthouseScore" class="gauge-input" value="38" min="0" max="100">
+                </div>
+            </div>
+
+            <p class="section-desc" style="margin-bottom: 20px;">Google penaliza las webs lentas. Una puntuación por debajo de 50 significa que estás perdiendo posiciones en los resultados de búsqueda.</p>
+
+            <div class="comparison">
+                <div class="comparison-row">
+                    <span class="comparison-label">Tu web:</span>
+                    <div class="comparison-bar-bg">
+                        <div id="compBarBad" class="comparison-bar-fill bad" style="width: 38%;">38</div>
+                    </div>
+                </div>
+                <div class="comparison-row">
+                    <span class="comparison-label">Nuestra propuesta:</span>
+                    <div class="comparison-bar-bg">
+                        <div class="comparison-bar-fill good" style="width: 98%;">98</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Mobile Speed -->
+        <div class="section">
+            <div class="section-number">2</div>
+            <h2 class="section-title">Velocidad de Carga en Móvil</h2>
+            <p class="section-desc">El tiempo que tarda tu web en mostrarse completa en un teléfono móvil. Cada segundo extra significa menos pacientes.</p>
+
+            <div class="speed-timeline">
+                <div class="speed-track">
+                    <div class="speed-zone speed-zone-good"></div>
+                    <div class="speed-zone speed-zone-ok"></div>
+                    <div class="speed-zone speed-zone-bad"></div>
+                    <!-- 3s threshold label -->
+                    <div style="position: absolute; top: 14px; left: 30%; transform: translateX(-50%); font-size: 10px; color: #6c757d; font-weight: 600;">3s</div>
+                    <!-- Our marker -->
+                    <div class="speed-marker" style="left: 14%;">
+                        <div class="speed-marker-label" style="background: var(--green);">1.4s</div>
+                        <div class="speed-marker-dot" style="background: var(--green);"></div>
+                    </div>
+                    <!-- Their marker -->
+                    <div class="speed-marker" id="speedMarkerBad" style="left: 58%;">
+                        <div class="speed-marker-label" style="background: var(--red);">5.8s</div>
+                        <div class="speed-marker-dot" style="background: var(--red);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="speed-inputs">
+                <div class="speed-input-card bad">
+                    <div class="label">Tu web actual</div>
+                    <input type="number" id="speedBad" class="speed-input-field" value="5.8" min="0" max="20" step="0.1"> <span style="font-weight: 700; color: var(--red);">s</span>
+                </div>
+                <div class="speed-input-card good">
+                    <div class="label">Nuestra propuesta</div>
+                    <input type="number" class="speed-input-field" value="1.4" min="0" max="20" step="0.1" disabled style="opacity: 0.7;"> <span style="font-weight: 700; color: var(--green);">s</span>
+                </div>
+            </div>
+
+            <div class="speed-stat">
+                <strong>El 53%</strong> de los usuarios abandona si la web tarda más de <strong>3 segundos</strong> en cargar. Cada segundo adicional reduce las conversiones un 7%.
+            </div>
+        </div>
+
+        <!-- Section 3: Google Search -->
+        <div class="section">
+            <div class="section-number">3</div>
+            <h2 class="section-title">¿Apareces en Google?</h2>
+            <p class="section-desc">Comprueba si los pacientes de tu zona pueden encontrarte cuando buscan un dentista.</p>
+
+            <div class="search-demo">
+                <div class="search-bar">
+                    <span class="search-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <input type="text" class="search-input" id="searchQuery" placeholder="dentista en tu ciudad" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="checklist" id="googleChecklist">
+                <div class="check-item unchecked" data-section="google" onclick="toggleCheck(this)">
+                    <div class="check-box"><span class="check-icon"></span></div>
+                    <div class="check-content">
+                        <div class="check-title">¿Aparece tu web en los 10 primeros resultados?</div>
+                        <div class="check-explain">Si no estás en la primera página, el 92% de los pacientes nunca te encontrará.</div>
+                    </div>
+                </div>
+                <div class="check-item unchecked" data-section="google" onclick="toggleCheck(this)">
+                    <div class="check-box"><span class="check-icon"></span></div>
+                    <div class="check-content">
+                        <div class="check-title">¿Tienes ficha de Google My Business actualizada?</div>
+                        <div class="check-explain">Sin ficha de negocio, no apareces en Google Maps ni en las búsquedas locales.</div>
+                    </div>
+                </div>
+                <div class="check-item unchecked" data-section="google" onclick="toggleCheck(this)">
+                    <div class="check-box"><span class="check-icon"></span></div>
+                    <div class="check-content">
+                        <div class="check-title">¿Tu web tiene meta descripción optimizada?</div>
+                        <div class="check-explain">La meta descripción es el texto que aparece en Google. Sin ella, Google muestra texto aleatorio.</div>
+                    </div>
+                </div>
+                <div class="check-item unchecked" data-section="google" onclick="toggleCheck(this)">
+                    <div class="check-box"><span class="check-icon"></span></div>
+                    <div class="check-content">
+                        <div class="check-title">¿Apareces en el pack local de Google Maps (top 3)?</div>
+                        <div class="check-explain">El pack local recibe el 44% de los clics. No estar ahí es perder casi la mitad de los pacientes potenciales.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Schema.org -->
+        <div class="section">
+            <div class="section-number">4</div>
+            <h2 class="section-title">Datos Estructurados para Google</h2>
+            <p class="section-desc">Los datos estructurados le dicen a Google que eres un dentista, tu dirección, horarios y servicios. Sin ellos, Google no puede mostrarte correctamente.</p>
+
+            <div id="schemaStatus" class="schema-status not-found" onclick="toggleSchemaStatus()">
+                <span class="schema-status-dot"></span>
+                <span id="schemaStatusText">NO ENCONTRADO</span>
+            </div>
+
+            <div class="checklist" id="schemaChecklist">
+                <div class="check-item unchecked" data-section="schema" onclick="toggleCheck(this)">
+                    <div class="check-box"><span class="check-icon"></span></div>
+                    <div class="check-content">
+                        <div class="check-title">Schema.org tipo Dentist</div>
+                        <div class="check-explain">Google necesita saber que tu web es de una clínica dental, no de cualquier otro negocio.</div>
+                    </div>
+                </div>
+                <div class="check-item unchecked" data-section="schema" onclick="toggleCheck(this)">
+                    <div class="check-box"><span class="check-icon"></span></div>
+                    <div class="check-content">
+                        <div class="check-title">Dirección y teléfono estructurados</div>
+                        <div class="check-explain">Para que Google muestre tu información de contacto directamente en los resultados.</div>
+                    </div>
+                </div>
+                <div class="check-item unchecked" data-section="schema" onclick="toggleCheck(this)">
+                    <div class="check-box"><span class="check-icon"></span></div>
+                    <div class="check-content">
+                        <div class="check-title">Horarios de apertura</div>
+                        <div class="check-explain">Los pacientes quieren saber si estás abierto antes de llamar. Google muestra este dato si lo tienes.</div>
+                    </div>
+                </div>
+                <div class="check-item unchecked" data-section="schema" onclick="toggleCheck(this)">
+                    <div class="check-box"><span class="check-icon"></span></div>
+                    <div class="check-content">
+                        <div class="check-title">Lista de servicios/tratamientos</div>
+                        <div class="check-explain">Implantes, ortodoncia, blanqueamiento... Google puede mostrar tus servicios si están estructurados.</div>
+                    </div>
+                </div>
+                <div class="check-item unchecked" data-section="schema" onclick="toggleCheck(this)">
+                    <div class="check-box"><span class="check-icon"></span></div>
+                    <div class="check-content">
+                        <div class="check-title">Valoraciones de pacientes</div>
+                        <div class="check-explain">Las estrellas en Google aumentan los clics hasta un 35%. Sin datos estructurados, no aparecen.</div>
+                    </div>
+                </div>
+                <div class="check-item unchecked" data-section="schema" onclick="toggleCheck(this)">
+                    <div class="check-box"><span class="check-icon"></span></div>
+                    <div class="check-content">
+                        <div class="check-title">Coordenadas geográficas</div>
+                        <div class="check-explain">Ayudan a Google a ubicar tu clínica correctamente en el mapa y en búsquedas "cerca de mí".</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Features -->
+        <div class="section">
+            <div class="section-number">5</div>
+            <h2 class="section-title">¿Tu web trabaja para ti?</h2>
+            <p class="section-desc">Funcionalidades esenciales que toda web de clínica dental debería tener para convertir visitantes en pacientes.</p>
+
+            <div class="feature-grid" id="featureGrid">
+                <div class="feature-card unchecked" data-section="features" onclick="toggleFeature(this)">
+                    <div class="feature-icon"><span class="feature-icon-symbol"></span></div>
+                    <div class="feature-label">Reserva online (WhatsApp/formulario)</div>
+                </div>
+                <div class="feature-card unchecked" data-section="features" onclick="toggleFeature(this)">
+                    <div class="feature-icon"><span class="feature-icon-symbol"></span></div>
+                    <div class="feature-label">Testimonios de pacientes</div>
+                </div>
+                <div class="feature-card unchecked" data-section="features" onclick="toggleFeature(this)">
+                    <div class="feature-icon"><span class="feature-icon-symbol"></span></div>
+                    <div class="feature-label">Blog / contenido SEO</div>
+                </div>
+                <div class="feature-card unchecked" data-section="features" onclick="toggleFeature(this)">
+                    <div class="feature-icon"><span class="feature-icon-symbol"></span></div>
+                    <div class="feature-label">Diseño responsive (móvil)</div>
+                </div>
+                <div class="feature-card unchecked" data-section="features" onclick="toggleFeature(this)">
+                    <div class="feature-icon"><span class="feature-icon-symbol"></span></div>
+                    <div class="feature-label">Certificado SSL (https)</div>
+                </div>
+                <div class="feature-card unchecked" data-section="features" onclick="toggleFeature(this)">
+                    <div class="feature-icon"><span class="feature-icon-symbol"></span></div>
+                    <div class="feature-label">Cookie banner RGPD</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Summary -->
+        <div class="section">
+            <div class="section-number">6</div>
+            <h2 class="section-title">Resumen de la Auditoría</h2>
+            <p class="section-desc">Puntuación global basada en los puntos analizados. Toca los elementos de cada sección para actualizar el resultado.</p>
+
+            <div class="summary-box score-bad" id="summaryBox">
+                <div class="summary-score" id="summaryScore">0</div>
+                <div class="summary-total" id="summaryTotal">de 16 puntos</div>
+                <div class="summary-verdict" id="summaryVerdict">Tu web necesita mejoras urgentes</div>
+                <div class="summary-text" id="summaryText">La web de <strong class="clinic-name-display">tu clínica</strong> tiene carencias críticas que están costando pacientes cada día. Cada punto sin resolver es una oportunidad perdida frente a la competencia.</div>
+            </div>
+
+            <div class="score-breakdown">
+                <div class="score-breakdown-title">Desglose por categoría</div>
+                <div class="score-bar-wrapper">
+                    <span class="score-bar-label">Google (SEO)</span>
+                    <div class="score-bar-track"><div class="score-bar-progress" id="barGoogle" style="width: 0%; background: var(--red);"></div></div>
+                    <span class="score-bar-label" id="barGoogleLabel" style="min-width: 40px; text-align: right;">0/4</span>
+                </div>
+                <div class="score-bar-wrapper">
+                    <span class="score-bar-label">Schema.org</span>
+                    <div class="score-bar-track"><div class="score-bar-progress" id="barSchema" style="width: 0%; background: var(--red);"></div></div>
+                    <span class="score-bar-label" id="barSchemaLabel" style="min-width: 40px; text-align: right;">0/6</span>
+                </div>
+                <div class="score-bar-wrapper">
+                    <span class="score-bar-label">Funcionalidades</span>
+                    <div class="score-bar-track"><div class="score-bar-progress" id="barFeatures" style="width: 0%; background: var(--red);"></div></div>
+                    <span class="score-bar-label" id="barFeaturesLabel" style="min-width: 40px; text-align: right;">0/6</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: CTA -->
+        <div class="cta-section">
+            <h2 class="cta-title">¿Quieres solucionar todo esto?</h2>
+            <p class="cta-subtitle">Preparamos una propuesta personalizada para <span class="cta-clinic-name clinic-name-display">tu clínica</span> sin compromiso.</p>
+            <a href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%20una%20propuesta%20web%20para%20mi%20cl%C3%ADnica%20dental" class="whatsapp-btn" id="whatsappBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Solicitar propuesta
+            </a>
+        </div>
+
+        <div class="footer">
+            Auditoría generada por <a href="#">WebDental Pro</a>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Clinic Name Auto-fill ---
+        const clinicNameInput = document.getElementById('clinicName');
+        const clinicNameDisplays = document.querySelectorAll('.clinic-name-display');
+
+        clinicNameInput.addEventListener('input', function() {
+            const name = this.value.trim() || 'tu clínica';
+            clinicNameDisplays.forEach(el => {
+                el.textContent = name;
+            });
+        });
+
+        // --- Lighthouse Gauge ---
+        const lighthouseInput = document.getElementById('lighthouseScore');
+        const gaugeArc = document.getElementById('gaugeArc');
+        const gaugeText = document.getElementById('gaugeText');
+        const compBarBad = document.getElementById('compBarBad');
+
+        // Total arc length for half circle: approx 251.2
+        const arcTotal = 251.2;
+
+        function updateGauge(score) {
+            score = Math.max(0, Math.min(100, parseInt(score) || 0));
+
+            // Calculate stroke-dashoffset
+            const filled = (score / 100) * arcTotal;
+            const offset = arcTotal - filled;
+            gaugeArc.setAttribute('stroke-dashoffset', offset);
+
+            // Color
+            let color;
+            if (score < 50) color = '#dc3545';
+            else if (score < 90) color = '#e67e22';
+            else color = '#28a745';
+
+            gaugeArc.setAttribute('stroke', color);
+            gaugeText.setAttribute('fill', color);
+            gaugeText.textContent = score;
+
+            // Update comparison bar
+            compBarBad.style.width = Math.max(5, score) + '%';
+            compBarBad.textContent = score;
+            compBarBad.className = 'comparison-bar-fill ' + (score < 50 ? 'bad' : score < 90 ? 'bad' : 'good');
+            if (score >= 50 && score < 90) {
+                compBarBad.style.background = '#e67e22';
+            } else if (score < 50) {
+                compBarBad.style.background = '';
+            } else {
+                compBarBad.style.background = '';
+            }
+        }
+
+        lighthouseInput.addEventListener('input', function() {
+            updateGauge(this.value);
+        });
+
+        // --- Speed marker update ---
+        const speedBadInput = document.getElementById('speedBad');
+        const speedMarkerBad = document.getElementById('speedMarkerBad');
+
+        speedBadInput.addEventListener('input', function() {
+            const val = parseFloat(this.value) || 0;
+            // Map 0-10s to 0-100% position on the track
+            const pct = Math.min(100, Math.max(5, (val / 10) * 100));
+            speedMarkerBad.style.left = pct + '%';
+            const labelEl = speedMarkerBad.querySelector('.speed-marker-label');
+            labelEl.textContent = val.toFixed(1) + 's';
+
+            // Color the marker based on threshold
+            const dotEl = speedMarkerBad.querySelector('.speed-marker-dot');
+            if (val <= 3) {
+                labelEl.style.background = 'var(--green)';
+                dotEl.style.background = 'var(--green)';
+            } else if (val <= 5) {
+                labelEl.style.background = 'var(--orange)';
+                dotEl.style.background = 'var(--orange)';
+            } else {
+                labelEl.style.background = 'var(--red)';
+                dotEl.style.background = 'var(--red)';
+            }
+        });
+
+        // --- Toggle Check Items ---
+        function toggleCheck(el) {
+            if (el.classList.contains('unchecked')) {
+                el.classList.remove('unchecked');
+                el.classList.add('checked');
+            } else {
+                el.classList.remove('checked');
+                el.classList.add('unchecked');
+            }
+            updateIcons();
+            updateSummary();
+        }
+
+        // --- Toggle Feature Cards ---
+        function toggleFeature(el) {
+            if (el.classList.contains('unchecked')) {
+                el.classList.remove('unchecked');
+                el.classList.add('checked');
+            } else {
+                el.classList.remove('checked');
+                el.classList.add('unchecked');
+            }
+            updateIcons();
+            updateSummary();
+        }
+
+        // --- Toggle Schema Status ---
+        function toggleSchemaStatus() {
+            const status = document.getElementById('schemaStatus');
+            const text = document.getElementById('schemaStatusText');
+            if (status.classList.contains('not-found')) {
+                status.classList.remove('not-found');
+                status.classList.add('found');
+                text.textContent = 'ENCONTRADO';
+            } else {
+                status.classList.remove('found');
+                status.classList.add('not-found');
+                text.textContent = 'NO ENCONTRADO';
+            }
+        }
+
+        // --- Update Icons ---
+        function updateIcons() {
+            // Checklist items
+            document.querySelectorAll('.check-item').forEach(item => {
+                const icon = item.querySelector('.check-icon');
+                if (item.classList.contains('checked')) {
+                    icon.textContent = '\u2713';
+                } else {
+                    icon.textContent = '';
+                }
+            });
+
+            // Feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                const icon = card.querySelector('.feature-icon-symbol');
+                if (card.classList.contains('checked')) {
+                    icon.textContent = '\u2713';
+                } else {
+                    icon.textContent = '\u2717';
+                }
+            });
+        }
+
+        // --- Update Summary ---
+        function updateSummary() {
+            // Count checked items per section
+            const googleChecked = document.querySelectorAll('#googleChecklist .check-item.checked').length;
+            const googleTotal = document.querySelectorAll('#googleChecklist .check-item').length;
+
+            const schemaChecked = document.querySelectorAll('#schemaChecklist .check-item.checked').length;
+            const schemaTotal = document.querySelectorAll('#schemaChecklist .check-item').length;
+
+            const featuresChecked = document.querySelectorAll('#featureGrid .feature-card.checked').length;
+            const featuresTotal = document.querySelectorAll('#featureGrid .feature-card').length;
+
+            const total = googleTotal + schemaTotal + featuresTotal;
+            const score = googleChecked + schemaChecked + featuresChecked;
+
+            // Update score display
+            document.getElementById('summaryScore').textContent = score;
+            document.getElementById('summaryTotal').textContent = 'de ' + total + ' puntos';
+
+            // Update summary box class
+            const box = document.getElementById('summaryBox');
+            box.classList.remove('score-bad', 'score-mid', 'score-good');
+
+            const verdict = document.getElementById('summaryVerdict');
+            const text = document.getElementById('summaryText');
+            const clinicName = clinicNameInput.value.trim() || 'tu clínica';
+
+            if (score <= 6) {
+                box.classList.add('score-bad');
+                verdict.textContent = 'Tu web necesita mejoras urgentes';
+                text.innerHTML = 'La web de <strong>' + clinicName + '</strong> tiene carencias críticas que están costando pacientes cada día. Cada punto sin resolver es una oportunidad perdida frente a la competencia.';
+            } else if (score <= 12) {
+                box.classList.add('score-mid');
+                verdict.textContent = 'Tu web tiene margen de mejora importante';
+                text.innerHTML = 'La web de <strong>' + clinicName + '</strong> cubre lo básico, pero hay oportunidades significativas para atraer más pacientes y mejorar tu posicionamiento en Google.';
+            } else {
+                box.classList.add('score-good');
+                verdict.textContent = 'Tu web está en buen camino';
+                text.innerHTML = 'La web de <strong>' + clinicName + '</strong> tiene una base sólida. Con algunos ajustes estratégicos podrías maximizar tu captación de pacientes online.';
+            }
+
+            // Update breakdown bars
+            updateBar('barGoogle', 'barGoogleLabel', googleChecked, googleTotal);
+            updateBar('barSchema', 'barSchemaLabel', schemaChecked, schemaTotal);
+            updateBar('barFeatures', 'barFeaturesLabel', featuresChecked, featuresTotal);
+        }
+
+        function updateBar(barId, labelId, checked, total) {
+            const bar = document.getElementById(barId);
+            const label = document.getElementById(labelId);
+            const pct = total > 0 ? (checked / total) * 100 : 0;
+            bar.style.width = pct + '%';
+            label.textContent = checked + '/' + total;
+
+            // Color
+            const ratio = checked / total;
+            if (ratio <= 0.375) {
+                bar.style.background = 'var(--red)';
+            } else if (ratio <= 0.75) {
+                bar.style.background = 'var(--orange)';
+            } else {
+                bar.style.background = 'var(--green)';
+            }
+        }
+
+        // --- WhatsApp link update with clinic name ---
+        clinicNameInput.addEventListener('input', function() {
+            const name = this.value.trim();
+            const url = clinicNameInput.closest('.clinic-inputs').querySelector('#clinicUrl');
+            const webUrl = url ? url.value.trim() : '';
+            let msg = 'Hola, me interesa una propuesta web para mi clínica dental';
+            if (name) msg += ' "' + name + '"';
+            if (webUrl) msg += '. Mi web actual es: ' + webUrl;
+            document.getElementById('whatsappBtn').href = 'https://wa.me/34600000000?text=' + encodeURIComponent(msg);
+        });
+
+        document.getElementById('clinicUrl').addEventListener('input', function() {
+            const name = clinicNameInput.value.trim();
+            const webUrl = this.value.trim();
+            let msg = 'Hola, me interesa una propuesta web para mi clínica dental';
+            if (name) msg += ' "' + name + '"';
+            if (webUrl) msg += '. Mi web actual es: ' + webUrl;
+            document.getElementById('whatsappBtn').href = 'https://wa.me/34600000000?text=' + encodeURIComponent(msg);
+        });
+
+        // --- Initialize ---
+        updateIcons();
+        updateGauge(38);
+        updateSummary();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Deploy
+.vercel/
+
+# macOS
+.DS_Store
+
+# Claude Code (config local con dominios de prospects)
+.claude/
+
+# Datos sensibles - NO subir a repositorios públicos
+CLAUDE.md
+comercial/prospects.html
+demos/*/email-propuesta.md
